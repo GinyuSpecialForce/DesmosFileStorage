@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "DesmosFS",
+  "version": "1.2.0",
+  "description": "Encode files into Desmos graphs, split across several graphs, and decode them from a graph, links, or a manifest.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "desmosfs@example.local",
+      "strict_min_version": "113.0"
+    }
+  },
+  "permissions": ["activeTab"],
+  "host_permissions": ["https://www.desmos.com/calculator*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.desmos.com/calculator*"],
+      "js": ["codec.js", "content.js"],
+      "css": ["ui.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["page_bridge.js"],
+      "matches": ["https://www.desmos.com/*"]
+    }
+  ]
+}
