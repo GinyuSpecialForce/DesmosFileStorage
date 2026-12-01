@@ -1,0 +1,664 @@
+/*
+ * DesmosFS floating UI
+ * All selectors are scoped under #desmosfs-root so Desmos's own styles are
+ * never affected and our controls keep their layout inside the calculator.
+ */
+
+#desmosfs-root,
+#desmosfs-root *,
+#desmosfs-root *::before,
+#desmosfs-root *::after {
+  box-sizing: border-box;
+}
+
+#desmosfs-root {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #1c2330;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+
+#desmosfs-root h2,
+#desmosfs-root p,
+#desmosfs-root dl,
+#desmosfs-root dt,
+#desmosfs-root dd {
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+}
+
+#desmosfs-root [hidden] {
+  display: none !important;
+}
+
+/* ------------------------------- launcher ------------------------------ */
+
+#desmosfs-root .desmosfs-launcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 9px 14px 9px 10px;
+  border: 1px solid rgba(16, 24, 40, 0.14);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1c2330;
+  box-shadow: 0 8px 24px rgba(16, 24, 40, 0.18), 0 1px 2px rgba(16, 24, 40, 0.08);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+}
+
+#desmosfs-root .desmosfs-launcher:hover {
+  background: #f6f9ff;
+  border-color: rgba(45, 112, 179, 0.45);
+}
+
+#desmosfs-root .desmosfs-launcher:focus-visible {
+  outline: 2px solid #2d70b3;
+  outline-offset: 2px;
+}
+
+#desmosfs-root .desmosfs-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  background: linear-gradient(140deg, #2d70b3, #4f46e5);
+  color: #ffffff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+#desmosfs-root .desmosfs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
+/* -------------------------------- panel -------------------------------- */
+
+#desmosfs-root .desmosfs-panel {
+  width: min(340px, calc(100vw - 32px));
+  max-height: min(600px, calc(100vh - 110px));
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid rgba(16, 24, 40, 0.12);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 18px 50px rgba(16, 24, 40, 0.22), 0 2px 8px rgba(16, 24, 40, 0.08);
+}
+
+#desmosfs-root .desmosfs-panel::-webkit-scrollbar {
+  width: 8px;
+}
+
+#desmosfs-root .desmosfs-panel::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 8px;
+}
+
+#desmosfs-root .desmosfs-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#desmosfs-root .desmosfs-header h2 {
+  margin: 0;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+#desmosfs-root .desmosfs-status {
+  margin-top: 2px;
+  color: #667085;
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+
+#desmosfs-root .desmosfs-status[data-tone="ok"] {
+  color: #15803d;
+}
+
+#desmosfs-root .desmosfs-status[data-tone="warn"] {
+  color: #b45309;
+}
+
+#desmosfs-root .desmosfs-status[data-tone="error"] {
+  color: #b42318;
+}
+
+#desmosfs-root .desmosfs-icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #e4e7ec;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #475467;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#desmosfs-root .desmosfs-icon:hover {
+  background: #f2f4f7;
+  color: #101828;
+}
+
+/* --------------------------------- tabs -------------------------------- */
+
+#desmosfs-root .desmosfs-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 14px 0;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f2f4f7;
+}
+
+#desmosfs-root .desmosfs-tabs button {
+  margin: 0;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #475467;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#desmosfs-root .desmosfs-tabs button[aria-selected="true"] {
+  background: #ffffff;
+  color: #101828;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+}
+
+#desmosfs-root .desmosfs-tabs button:focus-visible {
+  outline: 2px solid #2d70b3;
+  outline-offset: 1px;
+}
+
+/* ------------------------------- encode -------------------------------- */
+
+#desmosfs-root .desmosfs-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 22px 14px;
+  border: 1.5px dashed #c9d3e0;
+  border-radius: 12px;
+  background: #f8fafc;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#desmosfs-root .desmosfs-drop:hover,
+#desmosfs-root .desmosfs-drop.is-over {
+  border-color: #2d70b3;
+  background: #eff6ff;
+}
+
+#desmosfs-root .desmosfs-drop:focus-visible {
+  outline: 2px solid #2d70b3;
+  outline-offset: 2px;
+}
+
+#desmosfs-root .desmosfs-drop-title {
+  color: #101828;
+  font-weight: 600;
+}
+
+#desmosfs-root .desmosfs-drop-sub {
+  color: #667085;
+  font-size: 12px;
+}
+
+#desmosfs-root .desmosfs-drop-limit {
+  margin-top: 6px;
+  color: #2d70b3;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* -------------------------------- queue -------------------------------- */
+
+#desmosfs-root .desmosfs-queue {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+#desmosfs-root .desmosfs-queue-summary {
+  color: #667085;
+  font-size: 11px;
+}
+
+#desmosfs-root .desmosfs-queue-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid #eaecf0;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+#desmosfs-root .desmosfs-queue-row[data-state="encoding"] {
+  border-color: #c7d2e0;
+  background: #f8fafc;
+}
+
+#desmosfs-root .desmosfs-queue-row[data-state="encoded"] {
+  border-color: rgba(180, 83, 9, 0.3);
+  background: #fffaeb;
+}
+
+#desmosfs-root .desmosfs-queue-row[data-state="saved"] {
+  border-color: rgba(22, 163, 74, 0.35);
+  background: #f0fdf4;
+}
+
+#desmosfs-root .desmosfs-queue-row[data-state="error"] {
+  border-color: rgba(180, 35, 24, 0.3);
+  background: #fef3f2;
+}
+
+#desmosfs-root .desmosfs-queue-info {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 1px;
+  min-width: 0;
+}
+
+#desmosfs-root .desmosfs-queue-name {
+  overflow: hidden;
+  color: #101828;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#desmosfs-root .desmosfs-queue-meta {
+  color: #667085;
+  font-size: 10.5px;
+  overflow-wrap: anywhere;
+}
+
+#desmosfs-root .desmosfs-queue-remove {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #98a2b3;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#desmosfs-root .desmosfs-queue-remove:hover {
+  background: #f2f4f7;
+  color: #b42318;
+}
+
+#desmosfs-root .desmosfs-queue-remove:disabled {
+  background: transparent;
+  color: #d0d5dd;
+  cursor: default;
+}
+
+#desmosfs-root .desmosfs-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ------------------------------- stats --------------------------------- */
+
+#desmosfs-root .desmosfs-stats {
+  display: grid;
+  gap: 1px;
+  margin: 14px 0 12px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eaecf0;
+}
+
+#desmosfs-root .desmosfs-stats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  padding: 8px 10px;
+  background: #ffffff;
+}
+
+#desmosfs-root .desmosfs-stats dt {
+  flex: none;
+  color: #667085;
+  font-size: 11.5px;
+}
+
+#desmosfs-root .desmosfs-stats dd {
+  min-width: 0;
+  color: #101828;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------ buttons -------------------------------- */
+
+#desmosfs-root .desmosfs-primary,
+#desmosfs-root .desmosfs-secondary {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#desmosfs-root .desmosfs-primary {
+  padding: 10px 12px;
+  border: 0;
+  background: #2d70b3;
+  color: #ffffff;
+}
+
+#desmosfs-root a.desmosfs-primary {
+  text-align: center;
+  text-decoration: none;
+}
+
+#desmosfs-root .desmosfs-primary:hover:not(:disabled) {
+  background: #255d96;
+}
+
+#desmosfs-root .desmosfs-primary:disabled {
+  background: #c7d2e0;
+  color: #ffffff;
+  cursor: not-allowed;
+}
+
+#desmosfs-root .desmosfs-secondary {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px solid #d0d5dd;
+  background: #ffffff;
+  color: #344054;
+}
+
+#desmosfs-root .desmosfs-secondary:hover {
+  background: #f9fafb;
+}
+
+#desmosfs-root .desmosfs-primary:focus-visible,
+#desmosfs-root .desmosfs-secondary:focus-visible {
+  outline: 2px solid #2d70b3;
+  outline-offset: 2px;
+}
+
+#desmosfs-root .desmosfs-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#desmosfs-root .desmosfs-actions .desmosfs-primary,
+#desmosfs-root .desmosfs-actions .desmosfs-secondary {
+  flex: 1 1 0;
+  margin-top: 0;
+}
+
+#desmosfs-root .desmosfs-import {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+}
+
+/* ------------------------------ messages ------------------------------- */
+
+#desmosfs-root .desmosfs-message {
+  margin: 10px 0;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #f2f4f7;
+  color: #475467;
+  font-size: 11.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#desmosfs-root .desmosfs-message[data-tone="ok"] {
+  background: #ecfdf3;
+  color: #027a48;
+}
+
+#desmosfs-root .desmosfs-message[data-tone="warn"] {
+  background: #fffaeb;
+  color: #b54708;
+}
+
+#desmosfs-root .desmosfs-message[data-tone="error"] {
+  background: #fef3f2;
+  color: #b42318;
+}
+
+#desmosfs-root .desmosfs-note {
+  margin-top: 10px;
+  color: #667085;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+#desmosfs-root code {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: #f2f4f7;
+  color: #344054;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10.5px;
+}
+
+/* ------------------------------- decode -------------------------------- */
+
+#desmosfs-root .desmosfs-empty {
+  padding: 18px 14px;
+  border: 1px dashed #d0d5dd;
+  border-radius: 12px;
+  background: #f9fafb;
+  text-align: center;
+}
+
+#desmosfs-root .desmosfs-empty p:first-child {
+  color: #344054;
+  font-weight: 600;
+}
+
+#desmosfs-root .desmosfs-verify {
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#desmosfs-root .desmosfs-verify[data-state="verified"] {
+  color: #027a48;
+}
+
+#desmosfs-root .desmosfs-verify[data-state="corrupted"] {
+  color: #b42318;
+}
+
+/* --------------------------- links and results -------------------------- */
+
+#desmosfs-root .desmosfs-links {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #eaecf0;
+}
+
+#desmosfs-root .desmosfs-links-title {
+  color: #101828;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#desmosfs-root .desmosfs-textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid #d0d5dd;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #101828;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+#desmosfs-root .desmosfs-textarea:focus-visible {
+  outline: 2px solid #2d70b3;
+  outline-offset: 1px;
+}
+
+#desmosfs-root .desmosfs-results {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+#desmosfs-root .desmosfs-result {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 1px solid #eaecf0;
+  border-radius: 9px;
+  background: #f9fafb;
+}
+
+#desmosfs-root .desmosfs-result a {
+  color: #2d70b3;
+  font-size: 11.5px;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+#desmosfs-root .desmosfs-result a:hover {
+  text-decoration: underline;
+}
+
+#desmosfs-root .desmosfs-result-title {
+  color: #101828;
+  font-size: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+#desmosfs-root .desmosfs-result-meta {
+  color: #667085;
+  font-size: 11px;
+}
+
+#desmosfs-root .desmosfs-result-meta[data-state="verified"] {
+  color: #027a48;
+}
+
+#desmosfs-root .desmosfs-result-meta[data-state="corrupted"] {
+  color: #b42318;
+}
+
+#desmosfs-root .desmosfs-result-hash {
+  color: #98a2b3;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 10px;
+}
+
+#desmosfs-root .desmosfs-result .desmosfs-secondary {
+  margin-top: 6px;
+}
+
+#desmosfs-root .desmosfs-result-problem {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #fffaeb;
+  color: #b54708;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+#desmosfs-root .desmosfs-job-panel .desmosfs-stats {
+  margin-top: 14px;
+}
+
+/* ------------------------------ responsive ----------------------------- */
+
+@media (max-width: 480px) {
+  #desmosfs-root {
+    right: 10px;
+    bottom: 10px;
+  }
+
+  #desmosfs-root .desmosfs-panel {
+    width: calc(100vw - 20px);
+    max-height: calc(100vh - 96px);
+  }
+}
